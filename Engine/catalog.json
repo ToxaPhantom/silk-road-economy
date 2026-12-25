@@ -1,0 +1,334 @@
+[
+  {
+    "id": "wheat",
+    "name_ru": "Пшеница",
+    "status": "trade",
+    "source": "field and protected wheat seed",
+    "inputs": [],
+    "seasonality": "spring sowing; summer harvest",
+    "renewability": "renewed by sowing",
+    "demand_source": "mills",
+    "annual_model_kg_per_person": 180,
+    "market": {
+      "BASE_PRICE": 1,
+      "TARGET_DAYS": 3,
+      "DAYS_PER_RESPONSE_UNIT": 1
+    }
+  },
+  {
+    "id": "flour",
+    "name_ru": "Мука",
+    "status": "local",
+    "source": "mill",
+    "inputs": [
+      "wheat"
+    ],
+    "seasonality": "daily while grain available",
+    "renewability": "processed",
+    "demand_source": "bakeries",
+    "annual_model_kg_per_person": null
+  },
+  {
+    "id": "bread",
+    "name_ru": "Хлеб",
+    "status": "local",
+    "source": "bakery",
+    "inputs": [
+      "flour"
+    ],
+    "seasonality": "daily while flour available",
+    "renewability": "processed",
+    "demand_source": "households; counted in grain-equivalent, not additive to wheat",
+    "annual_model_kg_per_person": null
+  },
+  {
+    "id": "barley",
+    "name_ru": "Ячмень",
+    "status": "planned",
+    "source": "field; barley seed not yet modeled",
+    "inputs": [],
+    "seasonality": "seasonal harvest",
+    "renewability": "renewed by sowing",
+    "demand_source": "feed and households",
+    "annual_model_kg_per_person": null
+  },
+  {
+    "id": "rice",
+    "name_ru": "Рис",
+    "status": "planned",
+    "source": "irrigated plot; rice seed and water not yet modeled",
+    "inputs": [],
+    "seasonality": "seasonal harvest",
+    "renewability": "renewed by sowing",
+    "demand_source": "households",
+    "annual_model_kg_per_person": null
+  },
+  {
+    "id": "dried_fruits",
+    "name_ru": "Сухофрукты",
+    "status": "planned",
+    "source": "drying house; fresh fruit external/unimplemented",
+    "inputs": [],
+    "seasonality": "orchard harvest then drying",
+    "renewability": "processed",
+    "demand_source": "households",
+    "annual_model_kg_per_person": null
+  },
+  {
+    "id": "salt",
+    "name_ru": "Соль",
+    "status": "trade",
+    "source": "saltworks; crude dry salt equivalent then refined crystals",
+    "inputs": [],
+    "seasonality": "evaporation season/configuration",
+    "renewability": "site-specific; not generically renewable",
+    "demand_source": "households, bakeries in recipe scenarios, curing works in livestock scenarios",
+    "annual_model_kg_per_person": 3,
+    "market": {
+      "BASE_PRICE": 2.8,
+      "TARGET_DAYS": 20,
+      "DAYS_PER_RESPONSE_UNIT": 6.666666666666667
+    }
+  },
+  {
+    "id": "vegetable_oil",
+    "name_ru": "Растительное масло",
+    "status": "planned",
+    "source": "press; oilseeds external/unimplemented",
+    "inputs": [],
+    "seasonality": "oilseed harvest then pressing",
+    "renewability": "processed",
+    "demand_source": "households",
+    "annual_model_kg_per_person": null
+  },
+  {
+    "id": "cotton",
+    "name_ru": "Хлопок",
+    "status": "local",
+    "source": "cotton field; dedicated land and seed",
+    "inputs": [],
+    "seasonality": "seasonal harvest",
+    "renewability": "renewed by sowing",
+    "demand_source": "weavers",
+    "annual_model_kg_per_person": null
+  },
+  {
+    "id": "yarn",
+    "name_ru": "Пряжа",
+    "status": "planned",
+    "source": "spinhouse; implicit in live single-step cloth conversion",
+    "inputs": [
+      "cotton"
+    ],
+    "seasonality": "year round if stocked",
+    "renewability": "processed",
+    "demand_source": "weavers",
+    "annual_model_kg_per_person": null
+  },
+  {
+    "id": "cotton_cloth",
+    "name_ru": "Хлопковая ткань",
+    "status": "trade",
+    "source": "weaver; spinning currently bundled",
+    "inputs": [
+      "cotton"
+    ],
+    "seasonality": "daily constrained by fibre and cash",
+    "renewability": "processed",
+    "demand_source": "households",
+    "annual_model_kg_per_person": 3,
+    "market": {
+      "BASE_PRICE": 15,
+      "TARGET_DAYS": 15,
+      "DAYS_PER_RESPONSE_UNIT": 5
+    }
+  },
+  {
+    "id": "wool",
+    "name_ru": "Шерсть",
+    "status": "planned",
+    "source": "flock; sheep/feed external/unimplemented",
+    "inputs": [],
+    "seasonality": "seasonal shearing",
+    "renewability": "regrows with flock upkeep",
+    "demand_source": "spinners",
+    "annual_model_kg_per_person": null
+  },
+  {
+    "id": "silk",
+    "name_ru": "Шёлк",
+    "status": "planned",
+    "source": "reeled silk; cocoons/mulberry external/unimplemented",
+    "inputs": [],
+    "seasonality": "seasonal cocoons then reeling",
+    "renewability": "processed",
+    "demand_source": "luxury workshops",
+    "annual_model_kg_per_person": null
+  },
+  {
+    "id": "wood",
+    "name_ru": "Древесина",
+    "status": "planned",
+    "source": "forest and logging; forest stock external/unimplemented",
+    "inputs": [],
+    "seasonality": "harvest and regeneration lag",
+    "renewability": "renewable only with regrowth",
+    "demand_source": "workshops/construction",
+    "annual_model_kg_per_person": null
+  },
+  {
+    "id": "iron_ore",
+    "name_ru": "Железная руда",
+    "status": "planned",
+    "source": "mine; deposits external/unimplemented",
+    "inputs": [],
+    "seasonality": "mining subject to access",
+    "renewability": "finite deposit",
+    "demand_source": "smelters",
+    "annual_model_kg_per_person": null
+  },
+  {
+    "id": "iron",
+    "name_ru": "Железо",
+    "status": "planned",
+    "source": "smelter; charcoal external/unimplemented",
+    "inputs": [
+      "iron_ore"
+    ],
+    "seasonality": "year round if supplied",
+    "renewability": "processed",
+    "demand_source": "toolmakers",
+    "annual_model_kg_per_person": null
+  },
+  {
+    "id": "tools",
+    "name_ru": "Инструменты",
+    "status": "planned",
+    "source": "smithy; fuel external/unimplemented",
+    "inputs": [
+      "iron",
+      "wood"
+    ],
+    "seasonality": "year round if supplied",
+    "renewability": "processed",
+    "demand_source": "farms and workshops",
+    "annual_model_kg_per_person": null
+  },
+  {
+    "id": "leather",
+    "name_ru": "Кожа",
+    "status": "planned",
+    "source": "tannery planned; physical raw hides expire after seven days; no leather exists",
+    "inputs": [],
+    "seasonality": "processing lag",
+    "renewability": "processed",
+    "demand_source": "workshops",
+    "annual_model_kg_per_person": null
+  },
+  {
+    "id": "ceramics",
+    "name_ru": "Керамика",
+    "status": "planned",
+    "source": "kiln; clay external/unimplemented",
+    "inputs": [
+      "wood"
+    ],
+    "seasonality": "firing constrained by fuel",
+    "renewability": "processed",
+    "demand_source": "households",
+    "annual_model_kg_per_person": null
+  },
+  {
+    "id": "spices",
+    "name_ru": "Пряности",
+    "status": "planned",
+    "source": "specialized plots; species/seed/origins external/unimplemented",
+    "inputs": [],
+    "seasonality": "seasonal harvest",
+    "renewability": "depends on crop/regeneration",
+    "demand_source": "households and trade",
+    "annual_model_kg_per_person": null
+  },
+  {
+    "id": "livestock",
+    "name_ru": "Скот",
+    "status": "local",
+    "source": "aged cattle herd; grazed dry pasture and purchased hay (auxiliary resources), external drinking water",
+    "inputs": [],
+    "seasonality": "seasonal pasture; 280-day gestation, >=540-day maturation",
+    "renewability": "breeding requires surviving breeding stock, water, feed and maturation time",
+    "demand_source": "slaughterhouse",
+    "annual_model_kg_per_person": null,
+    "runtime_process": {
+      "external_inputs": [
+        "opening breeding herd and growing calves",
+        "water",
+        "measured pasture growth"
+      ],
+      "constraints": [
+        "grain/fodder alternatives, not all grain inputs mandatory",
+        "daily maintenance feed and water",
+        "gestation and maturation lag",
+        "retain breeding stock"
+      ],
+      "units": "heads, age cohorts, liveweight tracked separately"
+    }
+  },
+  {
+    "id": "fresh_meat",
+    "name_ru": "Свежее мясо",
+    "status": "trade",
+    "source": "slaughterhouse",
+    "inputs": [
+      "livestock"
+    ],
+    "seasonality": "perishable after slaughter",
+    "renewability": "processed; livestock removed irreversibly from herd",
+    "demand_source": "households and curing works",
+    "annual_model_kg_per_person": 4,
+    "market": {
+      "BASE_PRICE": 6,
+      "TARGET_DAYS": 3,
+      "DAYS_PER_RESPONSE_UNIT": 1.0
+    },
+    "runtime_process": {
+      "outputs": [
+        "fresh_meat",
+        "raw hides (internal; not finished leather)",
+        "other offal/byproducts",
+        "loss"
+      ],
+      "constraints": [
+        "one slaughter deducts one live animal",
+        "carcass/hide/offal/loss allocated once from live mass",
+        "spoilage and storage time"
+      ]
+    }
+  },
+  {
+    "id": "salted_meat",
+    "name_ru": "Солонина",
+    "status": "trade",
+    "source": "curing works",
+    "inputs": [
+      "fresh_meat",
+      "salt"
+    ],
+    "seasonality": "curing delay then finite shelf life",
+    "renewability": "processed; no free preservation",
+    "demand_source": "households; speculative intercity trade; no caravan food consumption modeled",
+    "annual_model_kg_per_person": 2,
+    "market": {
+      "BASE_PRICE": 10,
+      "TARGET_DAYS": 12,
+      "DAYS_PER_RESPONSE_UNIT": 4.0
+    },
+    "runtime_process": {
+      "constraints": [
+        "deduct physical fresh meat and usable salt",
+        "record curing loss and brine/discarded salt",
+        "release preserved meat only after curing"
+      ]
+    }
+  }
+]
